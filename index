@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>環保酵素材料計算機</title>
+    <link rel="icon" type="image/svg+xml" href="icon.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+HK:wght@400;700;900&display=swap');
+        body {
+            font-family: 'Noto Sans HK', sans-serif;
+            background-color: #f0fdf4;
+            /* 關鍵：鎖定整個網頁在單一螢幕高度，隱藏捲軸 */
+            overflow: hidden; 
+        }
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+        input[type="number"] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<!-- h-screen 確保高度等於螢幕高度 -->
+<body class="h-screen w-screen flex items-center justify-center p-4 lg:p-8">
+
+    <!-- 主容器：撐滿剩餘高度，採用 flex-col 規劃內部 -->
+    <div class="bg-white rounded-3xl shadow-2xl p-6 lg:p-8 w-full h-full max-w-7xl max-h-[95vh] border-t-8 border-green-500 flex flex-col">
+        
+        <!-- 標題區 (固定高度不縮放) -->
+        <div class="text-center mb-6 shrink-0">
+            <h1 class="text-4xl lg:text-5xl font-black text-green-800 mb-2 tracking-wide">🌱 環保酵素材料計算機</h1>
+            <p class="text-xl lg:text-2xl text-gray-600">眾心行善 - 校園環保工作坊</p>
+        </div>
+
+        <!-- 內容區：左右分欄 (適應螢幕寬高度) -->
+        <div class="flex-1 flex flex-col lg:flex-row gap-6 lg:gap-10 min-h-0">
+            
+            <!-- 左欄：輸入與鍵盤區 -->
+            <div class="w-full lg:w-1/2 h-full bg-green-50 rounded-3xl p-6 shadow-sm border-2 border-green-100 flex flex-col items-center justify-center">
+                <div class="text-2xl lg:text-3xl font-bold text-gray-700 mb-4">請輸入你的膠樽容量：</div>
+                
+                <div class="flex items-center justify-center mb-6">
+                    <input type="number" id="volume" placeholder="例如: 500" readonly
+                        class="text-5xl font-bold text-center w-56 py-3 border-4 border-green-300 rounded-xl bg-white focus:outline-none shadow-inner text-green-800">
+                    <span class="text-2xl lg:text-3xl font-bold text-gray-500 ml-4">毫升 (ml)</span>
+                </div>
+
+                <!-- 壓縮按鈕間距以適應單一頁面 -->
+                <div class="grid grid-cols-3 gap-3 w-full max-w-sm mb-6">
+                    <button onclick="appendNum(1)" class="bg-white hover:bg-green-200 text-green-800 text-3xl font-bold py-4 rounded-xl shadow border-b-4 border-green-200 active:border-b-0 active:translate-y-1 transition-all">1</button>
+                    <button onclick="appendNum(2)" class="bg-white hover:bg-green-200 text-green-800 text-3xl font-bold py-4 rounded-xl shadow border-b-4 border-green-200 active:border-b-0 active:translate-y-1 transition-all">2</button>
+                    <button onclick="appendNum(3)" class="bg-white hover:bg-green-200 text-green-800 text-3xl font-bold py-4 rounded-xl shadow border-b-4 border-green-200 active:border-b-0 active:translate-y-1 transition-all">3</button>
+                    <button onclick="appendNum(4)" class="bg-white hover:bg-green-200 text-green-800 text-3xl font-bold py-4 rounded-xl shadow border-b-4 border-green-200 active:border-b-0 active:translate-y-1 transition-all">4</button>
+                    <button onclick="appendNum(5)" class="bg-white hover:bg-green-200 text-green-800 text-3xl font-bold py-4 rounded-xl shadow border-b-4 border-green-200 active:border-b-0 active:translate-y-1 transition-all">5</button>
+                    <button onclick="appendNum(6)" class="bg-white hover:bg-green-200 text-green-800 text-3xl font-bold py-4 rounded-xl shadow border-b-4 border-green-200 active:border-b-0 active:translate-y-1 transition-all">6</button>
+                    <button onclick="appendNum(7)" class="bg-white hover:bg-green-200 text-green-800 text-3xl font-bold py-4 rounded-xl shadow border-b-4 border-green-200 active:border-b-0 active:translate-y-1 transition-all">7</button>
+                    <button onclick="appendNum(8)" class="bg-white hover:bg-green-200 text-green-800 text-3xl font-bold py-4 rounded-xl shadow border-b-4 border-green-200 active:border-b-0 active:translate-y-1 transition-all">8</button>
+                    <button onclick="appendNum(9)" class="bg-white hover:bg-green-200 text-green-800 text-3xl font-bold py-4 rounded-xl shadow border-b-4 border-green-200 active:border-b-0 active:translate-y-1 transition-all">9</button>
+                    <button onclick="clearNum()" class="bg-red-50 hover:bg-red-200 text-red-600 text-2xl font-bold py-4 rounded-xl shadow border-b-4 border-red-200 active:border-b-0 active:translate-y-1 transition-all">清除</button>
+                    <button onclick="appendNum(0)" class="bg-white hover:bg-green-200 text-green-800 text-3xl font-bold py-4 rounded-xl shadow border-b-4 border-green-200 active:border-b-0 active:translate-y-1 transition-all">0</button>
+                    <button onclick="backspaceNum()" class="bg-yellow-50 hover:bg-yellow-200 text-yellow-700 text-2xl font-bold py-4 rounded-xl shadow border-b-4 border-yellow-200 active:border-b-0 active:translate-y-1 transition-all">刪除</button>
+                </div>
+
+                <button onclick="calculate()" 
+                    class="bg-green-600 hover:bg-green-700 text-white text-3xl lg:text-4xl font-bold py-4 px-10 rounded-2xl shadow-lg transform hover:scale-105 transition-all duration-200 w-full max-w-sm mt-auto">
+                    計算材料
+                </button>
+            </div>
+
+            <!-- 右欄：結果顯示區 -->
+            <div class="w-full lg:w-1/2 h-full flex flex-col justify-center relative">
+                
+                <!-- 溫馨提示 (常駐或計算後顯示，這裡調整為計算後顯示，並放在結果區頂部) -->
+                <div id="warning-msg" class="text-center text-lg lg:text-xl text-amber-600 font-bold mb-4 hidden shrink-0">
+                    ⚠️ 提示：為防發酵氣體爆樽，已自動保留 20% 安全空間！
+                </div>
+
+                <!-- 結果卡片容器 (改為橫向卡片堆疊) -->
+                <div id="results" class="flex flex-col gap-4 lg:gap-6 opacity-0 transition-opacity duration-500 w-full">
+                    
+                    <!-- 水 -->
+                    <div class="bg-blue-50 rounded-2xl p-4 lg:p-6 flex items-center justify-between border-2 border-blue-200 shadow-md">
+                        <div class="flex items-center gap-4">
+                            <div class="text-5xl lg:text-6xl">💧</div>
+                            <h2 class="text-2xl lg:text-3xl font-bold text-blue-800">清水 (10份)</h2>
+                        </div>
+                        <div class="text-4xl lg:text-5xl font-black text-blue-600"><span id="res-water">0</span> <span class="text-2xl font-bold">ml</span></div>
+                    </div>
+
+                    <!-- 橙皮 -->
+                    <div class="bg-orange-50 rounded-2xl p-4 lg:p-6 flex items-center justify-between border-2 border-orange-200 shadow-md">
+                        <div class="flex items-center gap-4">
+                            <div class="text-5xl lg:text-6xl">🍊</div>
+                            <h2 class="text-2xl lg:text-3xl font-bold text-orange-800">果皮 (3份)</h2>
+                        </div>
+                        <div class="text-4xl lg:text-5xl font-black text-orange-600"><span id="res-peel">0</span> <span class="text-2xl font-bold">g</span></div>
+                    </div>
+
+                    <!-- 黃糖 -->
+                    <div class="bg-amber-50 rounded-2xl p-4 lg:p-6 flex items-center justify-between border-2 border-amber-200 shadow-md">
+                        <div class="flex items-center gap-4">
+                            <div class="text-5xl lg:text-6xl">🟤</div>
+                            <h2 class="text-2xl lg:text-3xl font-bold text-amber-900">黃糖 (1份)</h2>
+                        </div>
+                        <div class="text-4xl lg:text-5xl font-black text-amber-700"><span id="res-sugar">0</span> <span class="text-2xl font-bold">g</span></div>
+                    </div>
+
+                </div>
+                
+                <!-- 計算前顯示的佔位提示 (優化體驗) -->
+                <div id="placeholder-msg" class="absolute inset-0 flex flex-col items-center justify-center text-gray-400 transition-opacity duration-500">
+                    <div class="text-8xl mb-4 opacity-50">🔢</div>
+                    <p class="text-2xl font-bold">請在左側輸入容量<br>並點擊「計算材料」</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function appendNum(num) {
+            const input = document.getElementById('volume');
+            if (input.value.length < 5) {
+                input.value = input.value + num;
+            }
+        }
+
+        function clearNum() {
+            document.getElementById('volume').value = '';
+            document.getElementById('results').classList.add('opacity-0');
+            document.getElementById('warning-msg').classList.add('hidden');
+            document.getElementById('placeholder-msg').classList.remove('opacity-0');
+        }
+
+        function backspaceNum() {
+            const input = document.getElementById('volume');
+            input.value = input.value.slice(0, -1);
+        }
+
+        function calculate() {
+            const volInput = document.getElementById('volume').value;
+            const volume = parseFloat(volInput);
+
+            if (isNaN(volume) || volume <= 0) {
+                clearNum();
+                return;
+            }
+
+            const safeVolume = volume * 0.8;
+            const totalParts = 14;
+            const onePart = safeVolume / totalParts;
+
+            const water = Math.round(onePart * 10);
+            const peel = Math.round(onePart * 3);
+            const sugar = Math.round(onePart * 1);
+
+            animateValue("res-water", water);
+            animateValue("res-peel", peel);
+            animateValue("res-sugar", sugar);
+
+            // 切換右側面板顯示狀態
+            document.getElementById('placeholder-msg').classList.add('opacity-0');
+            document.getElementById('results').classList.remove('opacity-0');
+            document.getElementById('warning-msg').classList.remove('hidden');
+        }
+
+        function animateValue(id, end) {
+            const obj = document.getElementById(id);
+            let startTimestamp = null;
+            const duration = 800;
+
+            const step = (timestamp) => {
+                if (!startTimestamp) startTimestamp = timestamp;
+                const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                const easeOut = 1 - Math.pow(1 - progress, 3);
+                obj.innerHTML = Math.floor(easeOut * end);
+                if (progress < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    obj.innerHTML = end;
+                }
+            };
+            window.requestAnimationFrame(step);
+        }
+    </script>
+</body>
+</html>
